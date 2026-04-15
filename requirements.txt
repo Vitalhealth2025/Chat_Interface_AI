@@ -1,0 +1,12 @@
+openai>=1.0.0
+python-dotenv>=1.0.0
+flask>=2.0.0
+pypdf>=4.0.0
+python-docx>=0.8.11
+docx2python>=3.6.0
+openpyxl>=3.0.0
+python-pptx>=1.0.0
+odfpy>=1.4.0
+striprtf>=0.0.29
+requests>=2.28.0
+beautifulsoup4>=4.11.0

@@ -1,0 +1,57 @@
+Design Process for AI Chat Interface
+
+1. Project Goals
+- Build a local AI chat interface with conversation history, document retrieval, and web browsing support.
+- Support file uploads and attachment viewing for a broad range of formats.
+- Enable model selection so users can choose among available OpenAI models.
+- Provide a clean, interactive web UI with easy access to attachments and browsing.
+
+2. Architecture Overview
+- Backend: Python + Flask serves API endpoints and the web UI.
+- AI Layer: OpenAIChat class wraps the OpenAI API and provides model and temperature controls.
+- RAG Pipeline: RAGProcessor handles document loading, chunking, embedding, and retrieval.
+- History: ChatHistory tracks messages, token usage, and conversation pruning.
+- Utilities: utils.py handles text extraction, cleaning, chunking, and basic file support.
+- Current Info: current_info_fetcher.py supplies placeholder real-time data for time, weather, news, and more.
+
+3. Feature Design
+- File Upload
+  - Accept uploaded files through Flask endpoint.
+  - Use temporary storage to process the uploaded file and extract text.
+  - Add extracted content to the RAG document store for retrieval.
+  - Support PDF reading with pypdf library for reliable text extraction.
+
+- Attachment Viewing
+  - List loaded documents in the sidebar with "View" buttons.
+  - Expose document text through an API endpoint.
+  - Display extracted content in the chat area.
+
+- Web Browsing
+  - Add URL browsing support to fetch web page HTML.
+  - Extract readable text from HTML and add it as a document source.
+  - Allow the browsed content to be used in future chat responses.
+
+- Model Selection
+  - Expose available models through an API endpoint.
+  - Let users switch models in the UI dropdown.
+  - Apply the selected model immediately for subsequent requests.
+
+4. Implementation Notes
+- Keep the web UI lightweight with a single HTML template rendered by Flask.
+- Use `render_template_string` for simplicity in the current project context.
+- Support a broad set of file types by allowing all uploads and attempting text extraction.
+- Provide fallback handling for unsupported or binary files.
+- Maintain context through history pruning and document retrieval to keep prompts efficient.
+
+5. Validation and Recovery
+- Validate code using Python syntax checks after changes.
+- Test browsing, model listing, and document loading through quick runtime checks.
+- Restore functionality when files were reverted to baseline state by reapplying the feature set.
+- Test PDF reading with sample documents to verify pypdf integration.
+
+6. Future Extensions
+- Add richer web scraping with metadata extraction and title handling.
+- Improve document embeddings using OpenAI or sentence-transformers.
+- Add persistent storage for attachments and conversation logs.
+- Enhance UI with better chat history navigation and document previews.
+- Support OCR for scanned PDFs and image-based documents.

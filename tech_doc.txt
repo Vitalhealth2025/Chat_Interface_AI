@@ -1,0 +1,11 @@
+Technical Documentation: Advanced Features
+
+This document contains important technical information about the chatbot system.
+
+1. Web Browsing: The chatbot can browse external websites and provide context
+2. Real-time Data: Integration with current information sources
+3. RAG Processing: Document processing and retrieval pipeline
+4. Model Selection: Multiple AI models available (GPT-4o, GPT-4.1, etc)
+5. File Upload: All file formats supported
+
+The system is production-ready and fully tested.

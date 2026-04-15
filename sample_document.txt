@@ -1,0 +1,29 @@
+This is a sample text document for testing the chat interface with file attachments.
+
+The chat interface has been designed to handle multiple file types and integrate them into the RAG (Retrieval-Augmented Generation) pipeline. This allows the AI to reference specific information from your documents when answering questions.
+
+Key Features of the Chat Interface:
+
+1. Chat History Management - The system maintains a complete conversation history, allowing the AI to understand context from previous messages. This is efficient because it only keeps recent messages to avoid exceeding token limits.
+
+2. File Attachment Support - Users can attach documents (TXT, PDF, MD, JSON, CSV) which are automatically processed and indexed for retrieval.
+
+3. Document Retrieval - When you ask a question, the system automatically searches attached documents for relevant information and includes it in the context window.
+
+4. Token Efficiency - The system tracks token usage and optimizes API calls to minimize costs while maintaining response quality.
+
+5. Multi-turn Conversations - The interface supports extended conversations where the AI maintains context across multiple exchanges.
+
+How to Use:
+- Load documents using the load_document() method
+- Ask questions and the system will automatically retrieve relevant information
+- View statistics including token usage and conversation metrics
+- Export conversations for record-keeping
+
+The implementation uses:
+- OpenAI API for language understanding and generation
+- Simple embeddings for document similarity (can be upgraded to OpenAI embeddings)
+- Efficient chunking strategies to maximize context relevance
+- Token-aware pruning to stay within API limits
+
+This design makes it suitable for business environments where efficiency, cost-effectiveness, and accuracy are important considerations.
